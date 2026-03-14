@@ -1,0 +1,52 @@
+# MiniMax Cloud Configuration
+minimax:
+  # Get API key from: https://platform.minimax.ai
+  api_key: "YOUR_MINIMAX_API_KEY"
+
+  # API endpoint
+  base_url: "https://api.minimax.chat/v1"
+
+  # Model configurations
+  models:
+    # MiniMax M2.5 Series
+    - model_name: "abab6.5s-chat"
+      display_name: "MiniMax M2.5 (Small)"
+      context_length: 245760
+      description: "Fast, efficient for most tasks"
+      pricing:
+        input: 0.1  # $ per 1M tokens
+        output: 0.1
+
+    - model_name: "abab6.5g-chat"
+      display_name: "MiniMax M2.5 (Standard)"
+      context_length: 245760
+      description: "Balanced performance"
+      pricing:
+        input: 0.2
+        output: 0.2
+
+    - model_name: "abab6.5-chat"
+      display_name: "MiniMax M2.5 (Advanced)"
+      context_length: 245760
+      description: "Advanced reasoning and coding"
+      pricing:
+        input: 0.8
+        output: 1.0
+
+    - model_name: "abab6.5s-chat-pro"
+      display_name: "MiniMax M2.5 Pro"
+      context_length: 245760
+      description: "Professional grade"
+      pricing:
+        input: 1.0
+        output: 1.5
+
+  # Default model
+  default_model: "abab6.5s-chat"
+
+  # API settings
+  settings:
+    temperature: 0.7
+    max_tokens: 8192
+    top_p: 0.95
+    stream: false

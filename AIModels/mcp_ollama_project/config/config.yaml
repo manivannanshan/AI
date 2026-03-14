@@ -1,0 +1,46 @@
+# Ollama Configuration (Local)
+ollama:
+  base_url: "http://localhost:11434"
+  default_model: "llama3"
+  temperature: 0.7
+  max_tokens: 2048
+
+# MCP Server Configuration
+mcp:
+  server_name: "Ollama MCP Server"
+  version: "1.0.0"
+  tools_enabled:
+    - stock_data
+    - file_operations
+    - web_search
+    - calculator
+
+# Tools Configuration
+tools:
+  stock:
+    default_symbols:
+      - "RELIANCE.NS"
+      - "TCS.NS"
+      - "INFY.NS"
+      - "HDFCBANK.NS"
+      - "ADANIENT.NS"
+
+  file:
+    allowed_extensions:
+      - ".txt"
+      - ".json"
+      - ".csv"
+      - ".py"
+      - ".md"
+    max_size_mb: 10
+    base_path: "./data"
+
+  web:
+    timeout: 30
+    user_agent: "Mozilla/5.0 (compatible; MCP-Ollama/1.0)"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "mcp.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
